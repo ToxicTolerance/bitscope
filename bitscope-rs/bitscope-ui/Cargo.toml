@@ -1,0 +1,20 @@
+[package]
+name = "bitscope-ui"
+description = "Desktop UI for the bitscope-rs stack (Tauri + nyxcharts) — scaffold."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# The UI drives a real device, so it needs the serial transport.
+bitscope-core = { workspace = true, features = ["hardware"] }
+bitscope-decode.workspace = true
+
+# Deliberately no UI framework dependency yet: see src/lib.rs for why the
+# wgpu-surface-in-Tauri decision is taken before anything is pinned here.
+
+[[bin]]
+name = "bitscope-ui"
+path = "src/main.rs"

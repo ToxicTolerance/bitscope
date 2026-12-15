@@ -1,0 +1,33 @@
+[workspace]
+resolver = "2"
+members = [
+    # Device layer — the "BitLib in Rust".
+    "bitscope-core",
+    # Hardware-independent protocol decoders (UART, …).
+    "bitscope-decode",
+    # Thin command-line front end over the two above.
+    "bitscope-cli",
+    # Desktop UI (Tauri + nyxcharts) — scaffold.
+    "bitscope-ui",
+]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+authors = ["Armin Wild"]
+repository = ""
+rust-version = "1.75"
+
+[workspace.dependencies]
+# default-features = false here so members opt *in* to the `hardware` feature.
+# Only the crates that actually talk to a device pull in `serialport`; the
+# decoders and the planning logic build and test without it.
+bitscope-core = { path = "bitscope-core", default-features = false }
+bitscope-decode = { path = "bitscope-decode" }
+thiserror = "1"
+# default-features off drops the Linux libudev requirement; the Windows/macOS
+# backends are unaffected. On Linux this trades richer USB enumeration for
+# portability — fine, since the Micro's target host here is Windows.
+serialport = { version = "4", default-features = false }
+tracing = "0.1"

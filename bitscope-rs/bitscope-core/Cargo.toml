@@ -1,0 +1,20 @@
+[package]
+name = "bitscope-core"
+description = "Clean-room Rust reimplementation of the BitScope Micro serial VM protocol (the open 'BitLib in Rust')."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[features]
+# `hardware` pulls in the serial transport (libudev on Linux). Off → only the
+# hardware-independent capture types, so decoders/UI logic build and test
+# anywhere (CI, wasm) without native deps.
+default = ["hardware"]
+hardware = ["dep:serialport"]
+
+[dependencies]
+thiserror.workspace = true
+serialport = { workspace = true, optional = true }
+tracing.workspace = true

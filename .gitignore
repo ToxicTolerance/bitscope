@@ -1,0 +1,9 @@
+# Rust build output
+target/
+
+# Proprietary BitScope vendor installers (not redistributable)
+bitscope-rs/bitscope-software/*.zip
+bitscope-rs/bitscope-software/bitscope-amd64-win/
+
+# Old source snapshot; also bundles the vendor installer
+bitscope-rs.tar.gz
