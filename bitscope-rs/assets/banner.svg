@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="t d">
+  <title id="t">bitscope-rs</title>
+  <desc id="d">Banner showing an oscilloscope screen with one analog sine trace and two logic traces next to the project name bitscope-rs.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1420"/>
+      <stop offset="1" stop-color="#101c2c"/>
+    </linearGradient>
+    <pattern id="grid" x="620" y="40" width="42" height="40" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V40" fill="none" stroke="#22344a" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-5%" y="-30%" width="110%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="320" rx="16" fill="url(#bg)"/>
+
+  <!-- Title block -->
+  <g font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace">
+    <text x="72" y="150" font-size="68" font-weight="700" fill="#e8eef6">bitscope<tspan fill="#f4833d">-rs</tspan></text>
+    <text x="74" y="196" font-size="21" fill="#9fb2c8">Open Rust stack for the BitScope Micro</text>
+    <text x="74" y="240" font-size="16" fill="#5f7790">core  ·  decode  ·  cli  ·  ui</text>
+  </g>
+  <rect x="74" y="92" width="56" height="4" rx="2" fill="#f4833d"/>
+
+  <!-- Scope screen -->
+  <rect x="620" y="40" width="588" height="240" rx="10" fill="#0a111b"/>
+  <rect x="620" y="40" width="588" height="240" rx="10" fill="url(#grid)"/>
+  <rect x="620" y="40" width="588" height="240" rx="10" fill="none" stroke="#2c425c" stroke-width="1.5"/>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    <!-- Analog channel -->
+    <path d="M620 110 q42 -80 84 0 t84 0 t84 0 t84 0 t84 0 t84 0 t84 0" stroke="#f5d547" stroke-width="3"/>
+    <!-- Logic: data -->
+    <path d="M620 180 H704 V210 H746 V180 H830 V210 H914 V180 H956 V210 H998 V180 H1082 V210 H1124 V180 H1208" stroke="#4fd1e8" stroke-width="2.5"/>
+    <!-- Logic: clock -->
+    <path d="M620 252 H662 V228 H704 V252 H746 V228 H788 V252 H830 V228 H872 V252 H914 V228 H956 V252 H998 V228 H1040 V252 H1082 V228 H1124 V252 H1166 V228 H1208" stroke="#e86fb0" stroke-width="2.5"/>
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700">
+    <text x="632" y="60" fill="#f5d547">CH A</text>
+    <text x="632" y="172" fill="#4fd1e8">D0</text>
+    <text x="632" y="222" fill="#e86fb0">D1</text>
+  </g>
+</svg>

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="bitscope-rs — open Rust stack for the BitScope Micro" width="100%">
+</p>
+
 # bitscope-rs
 
 A modern, open Rust stack for the **BitScope Micro (BS05)** — a clean-room
